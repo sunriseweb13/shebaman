@@ -56,6 +56,27 @@ canvas{width:min(100vw,calc(100vh*16/9));height:auto;aspect-ratio:16/9;display:b
 #dialogPanel.story{width:66%;text-align:center}#dialogPanel.story #dialogContent{font-size:2.15cqw;line-height:1.5;text-align:center}#dialogPanel.story #dialogContent p+p{margin-top:1.4cqw;color:#ffda80}#dialogPanel.bestiary{width:77%;padding:1.6cqw 2.2cqw}#dialogPanel.bestiary #dialogTitle{margin-bottom:.6cqw}.enemyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw}.enemyCard{background:#241208aa;border:1px solid #e1b36b88;border-radius:1.15cqw;padding:.7cqw;text-align:center}.enemyCard canvas{width:100%!important;height:auto!important;aspect-ratio:2/1;box-shadow:none;border-radius:.6cqw;display:block}.enemyCard h3{font-size:2cqw;color:#ffd37a;margin:.3cqw 0}.enemyCard p{font-size:1.5cqw;line-height:1.3;margin:.3cqw 0!important}.enemyCard small{font-size:1.35cqw;color:#ffdb9b}.bestiary #dialogContent>p{text-align:center;font-size:1.4cqw}.bestiary #closeDialog{margin-top:1cqw}
 @media (orientation:portrait) and (pointer:coarse){#dialogPanel.story,#dialogPanel.bestiary,#dialogPanel{width:94%;max-height:88vh;overflow:auto;touch-action:pan-y;padding:16px}#dialogTitle{font-size:23px}#dialogPanel.story #dialogContent,#dialogContent{font-size:15px}#dialog button{font-size:15px;padding:8px 18px}.enemyGrid{grid-template-columns:1fr}.enemyCard{display:grid;grid-template-columns:100px 1fr;column-gap:8px;text-align:left}.enemyCard canvas{grid-row:1/4}.enemyCard h3{font-size:16px}.enemyCard p,.enemyCard small,.bestiary #dialogContent>p{font-size:13px}#dialog{position:fixed;inset:auto;left:0;right:0;top:50%;transform:translateY(-50%);min-height:100vh}#endUI{top:73%;gap:10px}#endUI button{min-width:118px;min-height:44px;padding:8px 14px;font-size:15px;border-radius:14px}}
 @media(prefers-reduced-motion:reduce){#playBtn::before{animation:none;opacity:.35}}
+/* Plein écran : le document entier inclut aussi les commandes tactiles. */
+html:fullscreen,html:-webkit-full-screen{background:#1d0f08}
+#gameTools:not([hidden]){display:flex}
+@media(pointer:fine){#gameTools #pauseBtn{display:none}}
+/* Son accessible pendant la partie, en fenêtre comme en plein écran. */
+#gameTools #gameSound,#gameTools #fullGame{display:grid;place-items:center;width:max(32px,3.7cqw);height:max(32px,3.7cqw);padding:0;border:1px solid #e7b97145;border-radius:.85cqw;background:#24120899;color:#e6c9a7;box-shadow:none;opacity:.85}
+#gameTools #gameSound span{display:none}
+#gameTools #gameSound svg,#gameTools #fullGame svg{width:max(16px,1.85cqw);height:max(16px,1.85cqw)}
+#gameTools #gameSound:hover,#gameTools #gameSound:focus-visible,#gameTools #fullGame:hover,#gameTools #fullGame:focus-visible{opacity:1;background:#55311ce8;color:#fff0d8;border-color:#e7b971aa}
+@media(pointer:coarse) and (orientation:landscape){#gameTools #gameSound,#gameTools #fullGame{width:max(44px,3.7cqw);height:max(44px,3.7cqw);border-radius:8px}#gameTools #gameSound svg,#gameTools #fullGame svg{width:max(20px,1.85cqw);height:max(20px,1.85cqw)}}
+#fullNotice{position:absolute;right:2%;top:22%;max-width:52%;z-index:9;padding:.8cqw 1.2cqw;border-radius:1cqw;background:#351b0ef5;color:#ffe8cc;font-size:1.65cqw;pointer-events:none;text-align:center}
+@media(pointer:coarse){#gameTools #fullGame{min-width:32px;min-height:32px}#gameTools #fullGame svg{width:18px;height:18px}#fullNotice{font-size:max(11px,1.65cqw)}}
+/* Réglages de confort : petites icônes séparées du menu de l’aventure. */
+#homeSettings{position:absolute;top:3%;right:2.5%;display:flex;gap:max(5px,.6cqw);align-items:center}
+#homeSettings button{display:grid;place-items:center;width:max(32px,3.65cqw);height:max(32px,3.65cqw);padding:0;border:1px solid #e7b97145;border-radius:.85cqw;background:#24120899;color:#e6c9a7;box-shadow:none;transition:background .15s,color .15s,border-color .15s}
+#homeSettings button:hover,#homeSettings button:focus-visible{background:#55311ce8;color:#fff0d8;border-color:#e7b971aa}
+#homeSettings button:active{background:#351b0e}
+#homeSettings svg{width:max(16px,1.85cqw);height:max(16px,1.85cqw);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#homeSettings #soundBtn span,#homeSettings #fullHome span{display:none}
+@media(pointer:coarse) and (orientation:landscape){#homeSettings button{width:max(44px,3.65cqw);height:max(44px,3.65cqw);border-radius:8px}#homeSettings svg{width:max(20px,1.85cqw);height:max(20px,1.85cqw)}}
+@media(prefers-reduced-motion:reduce){#homeSettings button{transition:none}}
 </style>
 </head>
 <body>
@@ -65,12 +86,16 @@ canvas{width:min(100vw,calc(100vh*16/9));height:auto;aspect-ratio:16/9;display:b
   <button id="playBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5Q4 3 4 4.5V19.5Q4 21 5.4 20.2L20 13Q22 12 20 11Z"/></svg>JOUER</button>
   <div id="homeOptions">
     <button id="helpBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></svg>Aide</button>
-    <button id="soundBtn" type="button" aria-pressed="true"></button>
     <button id="storyBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C8 3 4 4 3 5v14c3-2 6-2 9 0 3-2 6-2 9 0V5c-3-2-6-1-9 1v13"/></svg>Histoire</button>
     <button id="bestiaryBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8m-8 5h8"/></svg>Bestiaire</button>
   </div>
+  <div id="homeSettings" role="group" aria-label="Réglages de confort">
+    <button id="soundBtn" type="button" aria-pressed="true"></button>
+    <button id="fullHome" type="button" aria-label="Plein écran" title="Plein écran (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>Plein écran</span></button>
+  </div>
 </div>
-<div id="gameTools" hidden><button id="pauseBtn" type="button">Pause</button><button id="gameSound" type="button" aria-pressed="true"></button></div>
+<div id="gameTools" hidden><button id="pauseBtn" type="button">Pause</button><button id="gameSound" type="button" aria-pressed="true"></button><button id="fullGame" type="button" aria-label="Plein écran" title="Plein écran (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></div>
+<div id="fullNotice" role="status" hidden></div>
 <div id="endUI" hidden><button id="replayBtn" type="button">REJOUER</button><button id="homeBtnEnd" type="button">ACCUEIL</button></div>
 <div id="dialog" hidden><section id="dialogPanel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><div id="dialogContent"></div><button id="closeDialog" type="button">Retour</button></section></div>
 </div></div>
@@ -149,15 +174,37 @@ function syncUI(){
   document.body.classList.toggle('playing',state==='play');document.body.classList.toggle('paused',!!paused);
   const pauseLabel=paused?'Reprendre':'Pause';if($('pauseBtn').textContent!==pauseLabel)$('pauseBtn').textContent=pauseLabel;
   const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9Z"/>'+ (mute?'<path d="m16 9 5 6m0-6-5 6"/>':'<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>')+'</svg>';
-  for(const id of ['soundBtn','gameSound']){const b=$(id),label='Son : '+(mute?'OFF':'ON');if(b.getAttribute('aria-label')!==label){b.innerHTML=icon+'<span>'+label+'</span>';b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(!mute))}}
+  for(const id of ['soundBtn','gameSound']){const b=$(id),label='Son : '+(mute?'OFF':'ON');if(b.getAttribute('aria-label')!==label){b.innerHTML=icon+'<span>'+label+'</span>';b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(!mute));b.title=label+' (M)'}}
 }
+function fullActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function syncFullscreen(){
+  const on=fullActive(),label=on?'Quitter le plein écran':'Plein écran';
+  const path=on?'M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5':'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5';
+  for(const id of ['fullHome','fullGame']){const b=$(id);b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(on));b.title=label+' (F)';b.querySelector('path').setAttribute('d',path)}
+  $('fullHome').querySelector('span').textContent=on?'Quitter plein écran':'Plein écran';
+}
+let fullNoticeTimer=0,fullPending=false;
+function fullscreenNotice(message){const n=$('fullNotice');n.textContent=message;n.hidden=false;clearTimeout(fullNoticeTimer);fullNoticeTimer=setTimeout(()=>{n.hidden=true},4200)}
+async function toggleFullscreen(){
+  if(modal||fullPending)return;
+  const root=document.documentElement,on=fullActive();
+  const fn=on?(document.exitFullscreen||document.webkitExitFullscreen):(root.requestFullscreen||root.webkitRequestFullscreen);
+  if(!fn||(!on&&document.fullscreenEnabled===false&&!document.webkitFullscreenEnabled)){fullscreenNotice('Plein écran indisponible dans ce navigateur.');return}
+  fullPending=true;
+  if(state==='play'&&document.activeElement instanceof HTMLElement)document.activeElement.blur();
+  try{await fn.call(on?document:root);syncFullscreen()}catch(e){fullscreenNotice('Plein écran indisponible dans ce navigateur.')}
+  finally{fullPending=false}
+}
+for(const id of ['fullHome','fullGame'])$(id).addEventListener('click',toggleFullscreen);
+for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{syncFullscreen();if(state==='play'){K.l=K.r=K.j=0;accumulator=0;last=performance.now()}});
+syncFullscreen();
 function toggleSound(){mute^=1;if(!mute&&AC)AC.resume().catch(()=>{});syncUI()}
 function togglePause(){if(state==='play'){paused^=1;accumulator=0;last=performance.now();K.l=K.r=K.j=0;syncUI()}}
 function openDialog(type){
   if(state!=='title')return;modal=type;returnFocus=document.activeElement;
   $('dialogPanel').className=type;
   $('dialogTitle').textContent=({help:'Comment jouer ?',story:'La légende de Shebaman',bestiary:'Le bestiaire de Marmitor'})[type];
-  if(type==='help')$('dialogContent').innerHTML='<p><strong>Mission :</strong> récupère les boîtes Sheba, évite les flammes et rejoins le festin !</p><p><strong>Clavier :</strong> ← → ou Q/A et D pour courir ; ↑, Z/W ou Espace pour sauter. Maintiens la touche pour sauter plus haut.</p><p><strong>Mobile :</strong> utilise les boutons tactiles. Joue de préférence en paysage.</p><p><strong>Astuce :</strong> saute sur Casserognon, attends que le Fouet Furieux soit essoufflé, utilise le Miaou-Boost et bats Marmitor ! P : pause · M : son.</p>';
+  if(type==='help')$('dialogContent').innerHTML='<p><strong>Mission :</strong> récupère les boîtes Sheba, évite les flammes et rejoins le festin !</p><p><strong>Clavier :</strong> ← → ou Q/A et D pour courir ; ↑, Z/W ou Espace pour sauter. Maintiens la touche pour sauter plus haut.</p><p><strong>Mobile :</strong> utilise les boutons tactiles. Joue de préférence en paysage.</p><p><strong>Astuce :</strong> saute sur Casserognon, attends que le Fouet Furieux soit essoufflé, utilise le Miaou-Boost et bats Marmitor ! P : pause · M : son · F : plein écran.</p>';
   else if(type==='story')$('dialogContent').innerHTML='<p>Marmitor, le tyran des fourneaux, a ensorcelé les ustensiles du restaurant pour s&#39;emparer de toutes les réserves de Sheba. Mais il n&#39;avait pas prévu l&#39;arrivée de Ritchie, un chat roux doté d&#39;un appétit extraordinaire et de mystérieux super-pouvoirs…</p><p>Une cape rouge, un masque bleu et un estomac insatiable : Shebaman entre en cuisine !</p>';
   else { $('dialogContent').innerHTML='<div class="enemyGrid"><article class="enemyCard"><canvas id="previewPot" width="300" height="150" aria-label="Casserognon en cuivre"></canvas><h3>Casserognon</h3><small>Fantassin · ★☆☆☆☆</small><p>Patrouille au sol. Saute sur son couvercle !</p></article><article class="enemyCard"><canvas id="previewWhisk" width="300" height="150" aria-label="Fouet Furieux argenté à manche rouge"></canvas><h3>Fouet Furieux</h3><small>Attaquant aérien · ★★★☆☆</small><p>Plonge vers toi. Écrase-le quand il est essoufflé : +3 boîtes bonus !</p></article><article class="enemyCard"><canvas id="previewBoss" width="300" height="150" aria-label="Marmitor, roi des casseroles"></canvas><h3>Marmitor</h3><small>Boss final · ★★★★★</small><p>Trois coups pour le vaincre. Attention aux tomates et aux charges !</p></article></div><p>Projet indépendant · La marque Sheba appartient à son titulaire.</p>';drawPreviews(); }
   $('homeUI').inert=true;$('dialog').hidden=false;$('closeDialog').focus();
@@ -169,7 +216,7 @@ $('storyBtn').addEventListener('click',()=>openDialog('story'));
 $('bestiaryBtn').addEventListener('click',()=>openDialog('bestiary'));
 $('closeDialog').addEventListener('click',closeDialog);
 $('dialog').addEventListener('pointerdown',e=>{if(e.target===$('dialog'))closeDialog()});
-$('soundBtn').addEventListener('click',toggleSound);$('gameSound').addEventListener('click',toggleSound);$('pauseBtn').addEventListener('click',togglePause);$('replayBtn').addEventListener('click',start);$('homeBtnEnd').addEventListener('click',()=>{state='title';paused=0;modal='';syncUI();});
+$('soundBtn').addEventListener('click',toggleSound);$('gameSound').addEventListener('click',e=>{toggleSound();if(e.detail>0)$('gameSound').blur()});$('pauseBtn').addEventListener('click',togglePause);$('replayBtn').addEventListener('click',start);$('homeBtnEnd').addEventListener('click',()=>{state='title';paused=0;modal='';syncUI();});
 addEventListener('keydown',e=>{
   if(modal){if(e.key==='Escape'){e.preventDefault();closeDialog()}else if(e.key==='Tab'){e.preventDefault();$('closeDialog').focus()}return}
   const k=keyName(e),button=e.target instanceof HTMLElement&&e.target.tagName==='BUTTON';
@@ -178,6 +225,7 @@ addEventListener('keydown',e=>{
   else if(k==='Enter'){if(state!=='play')start()}
   else if(k==='p'&&!e.repeat)togglePause();
   else if(k==='m'&&!e.repeat)toggleSound();
+  else if(k==='f'&&!e.repeat){e.preventDefault();toggleFullscreen()}
 });
 addEventListener('keyup',e=>{const k=keyName(e);if(map[k])K[map[k]]=0});
 const hold=(id,k)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();if(state!=='play'||paused)return;b.setPointerCapture(e.pointerId);b.classList.add('on');if(k==='j')act();K[k]=1});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{b.classList.remove('on');K[k]=0}))};
